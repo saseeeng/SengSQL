@@ -1,0 +1,15 @@
+export const TIPS: { title: string; body: string; sql?: string }[] = [
+  { title: "Run only part of a script", body: "Select text in the editor and press Ctrl+Enter to run just the selection." },
+  { title: "Explore a table first", body: "Peek at a table with a small limit before writing complex queries.", sql: "SELECT * FROM employees LIMIT 5;" },
+  { title: "Inspect table structure", body: "SQLite's PRAGMA shows column names, types and keys.", sql: "PRAGMA table_info(employees);" },
+  { title: "List all tables", body: "sqlite_master stores the schema of the database.", sql: "SELECT name, type FROM sqlite_master WHERE type IN ('table','view');" },
+  { title: "See the query plan", body: "EXPLAIN QUERY PLAN shows whether SQLite uses an index.", sql: "EXPLAIN QUERY PLAN SELECT * FROM employees WHERE employee_id = 105;" },
+  { title: "NULL needs IS NULL", body: "NULL is never equal to anything, even NULL. Use IS NULL / IS NOT NULL.", sql: "SELECT first_name FROM employees WHERE department_id IS NULL;" },
+  { title: "WHERE vs HAVING", body: "WHERE filters rows before grouping; HAVING filters groups after aggregation.", sql: "SELECT department_id, COUNT(*) FROM employees GROUP BY department_id HAVING COUNT(*) > 2;" },
+  { title: "Use aliases", body: "Table aliases make joins readable; column aliases name your outputs.", sql: "SELECT e.first_name AS name, d.department_name AS dept\nFROM employees e JOIN departments d ON d.department_id = e.department_id;" },
+  { title: "String concatenation", body: "SQLite uses || (not CONCAT).", sql: "SELECT first_name || ' ' || last_name AS full_name FROM employees;" },
+  { title: "Dates are text", body: "SQLite stores dates as text; use date functions to work with them.", sql: "SELECT first_name, hire_date, strftime('%Y', hire_date) AS year FROM employees;" },
+  { title: "CASE expressions", body: "CASE gives you if/else logic inside a query.", sql: "SELECT first_name, salary,\n  CASE WHEN salary >= 10000 THEN 'High' WHEN salary >= 5000 THEN 'Medium' ELSE 'Low' END AS band\nFROM employees;" },
+  { title: "Transactions are safe to try", body: "Use Reset DB to restore the sample data whenever you break something." },
+  { title: "Oracle → SQLite cheatsheet", body: "Oracle FETCH FIRST n ROWS → LIMIT n. NVL(a,b) → IFNULL(a,b) / COALESCE. SYSDATE → date('now'). DUAL is not needed: just SELECT 1+1." },
+];
